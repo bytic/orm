@@ -447,7 +447,7 @@ trait ActiveRecordsTrait
     {
         $fields = $this->getFields();
         $data = $model->getDirty($fields);
-        foreach ($data as $field=>$value) {
+        foreach ($data as $field => $value) {
             if (empty($value)) {
                 $data[$field] = $this->isNullable($field) || $this->isAutoincrement($field) ? null : '';
             }

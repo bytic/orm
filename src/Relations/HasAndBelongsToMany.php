@@ -184,7 +184,7 @@ class HasAndBelongsToMany extends HasOneOrMany
             "{$this->getFK()} = ?",
             $this->getItemRelationPrimaryKey()
         );
-//        echo $query;
+        //        echo $query;
         $query->execute();
     }
 
@@ -203,7 +203,7 @@ class HasAndBelongsToMany extends HasOneOrMany
         if ($this->hasResults()) {
             $query = $this->newInsertQuery();
             $this->queryAttachRecords($query, $this->getResults());
-//            echo $query;
+            //            echo $query;
             $query->execute();
         }
     }
