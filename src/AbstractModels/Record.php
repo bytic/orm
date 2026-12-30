@@ -98,6 +98,16 @@ abstract class Record extends BaseDto implements \Serializable
     }
 
     /**
+     * Forgets the values of the database, so all the values count as changed.
+     *
+     * @internal
+     */
+    public function forgetOriginal(): void
+    {
+        $this->original = [];
+    }
+
+    /**
      * @return Record
      */
     public function getClone()

@@ -6,6 +6,7 @@ use Mockery\Mock;
 use Nip\Records\Mapping\MappingManager;
 use Nip\Records\Mapping\MappingRepository;
 use Nip\Records\Tests\AbstractTest;
+use Nip\Records\Tests\Fixtures\Records\Books\Books;
 
 /**
  * Class MappingManagerTest
@@ -24,5 +25,19 @@ class MappingManagerTest extends AbstractTest
         $manager->repository();
         $manager->repository();
         self::assertInstanceOf(MappingRepository::class, $manager->repository());
+    }
+
+    public function testClearCacheReadsTheTableAgain()
+    {
+        $books = new Books();
+        $books->setFields(['id', 'old']);
+        MappingManager::init($books);
+        self::assertSame(['id', 'old'], MappingManager::for($books)->getFields());
+
+        MappingManager::clearCache();
+        self::assertFalse(MappingManager::instance()->needsCaching());
+
+        $books->setFields(['id', 'old', 'new']);
+        self::assertSame(['id', 'old', 'new'], MappingManager::for($books)->getFields());
     }
 }

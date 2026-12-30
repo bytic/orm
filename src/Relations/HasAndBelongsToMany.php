@@ -32,6 +32,11 @@ class HasAndBelongsToMany extends HasOneOrMany
     protected $joinFields = null;
 
     /**
+     * @var string[] the fields of the link table that the database numbers itself
+     */
+    private array $joinAutoIncrementFields = [];
+
+    /**
      * @inheritdoc
      */
     public function addParams($params)
@@ -95,6 +100,9 @@ class HasAndBelongsToMany extends HasOneOrMany
     {
         $structure = $this->getDB()->getMetadata()->describeTable($this->getTable());
         $this->setJoinFields(array_keys($structure["fields"]));
+        $this->joinAutoIncrementFields = array_keys(
+            array_filter($structure["fields"], fn ($field) => !empty($field['auto_increment']))
+        );
     }
 
     /**
@@ -218,13 +226,21 @@ class HasAndBelongsToMany extends HasOneOrMany
     {
         foreach ($records as $record) {
             $data = $this->formatAttachData($record);
+            $isLinked = isset($data[$this->getFK()])
+                && $record->{$this->getDictionaryKey()} == $data[$this->getFK()];
+            $attachData = [];
             foreach ($this->getJoinFields() as $field) {
-                if ($record->{"__$field"}) {
-                    $data[$field] = $record->{"__$field"};
+                $linkValue = $record->{"__$field"};
+                if (in_array($field, $this->joinAutoIncrementFields, true)) {
+                    // The number of the row belongs to one link. The record can come from the link of another item.
+                    $attachData[$field] = $isLinked && $linkValue ? $linkValue : null;
+                } elseif (isset($data[$field])) {
+                    $attachData[$field] = $data[$field];
                 } else {
-                    $data[$field] = isset($data[$field]) ? $data[$field] : false;
+                    $attachData[$field] = $linkValue ?: false;
                 }
             }
+            $data = array_merge($data, $attachData);
             $query->data($data);
         }
     }

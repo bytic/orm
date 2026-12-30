@@ -61,6 +61,19 @@ class MappingManager
     }
 
     /**
+     * Forgets the table columns and the other stored data. Call it after the tables have changed.
+     */
+    public static function clearCache(): void
+    {
+        $instance = static::instance();
+        $instance->cacheStore()->delete($instance->cacheName());
+        $instance->data = null;
+        $instance->repository = new MappingRepository();
+        $instance->booted = true;
+        $instance->needsCaching(false);
+    }
+
+    /**
      * @return MappingRepository
      */
     public function repository(): MappingRepository

@@ -46,6 +46,7 @@
     "bytic/http": "^1.0|^2.0",
     "bytic/event-dispatcher": "^1.0|^2.0",
     "bytic/phpqatools": "^1.0",
+    "bytic/router": "^1.0|^2.0",
     "mockery/mockery": "^1.0"
   },
   "prefer-stable": true,

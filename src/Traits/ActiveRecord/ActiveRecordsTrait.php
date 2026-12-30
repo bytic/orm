@@ -127,7 +127,7 @@ trait ActiveRecordsTrait
      */
     public function insertQuery($model, $onDuplicate)
     {
-        $inserts = $this->getQueryModelData($model);
+        $inserts = $this->getInsertModelData($model);
 
         $query = $this->newInsertQuery();
         $query->data($inserts);
@@ -137,6 +137,39 @@ trait ActiveRecordsTrait
         }
 
         return $query;
+    }
+
+    /**
+     * A new row needs all the values, also those that the record got from getNew($data).
+     *
+     * @param Record $model
+     */
+    private function getInsertModelData($model): array
+    {
+        $original = $model->getOriginalData();
+        if (count($original) < 1) {
+            return $this->getQueryModelData($model);
+        }
+
+        $model->forgetOriginal();
+        try {
+            $data = $this->getQueryModelData($model);
+        } finally {
+            $model->fillOriginal($original);
+        }
+
+        // The database gives the new row its own number
+        foreach (array_keys($data) as $field) {
+            if (
+                $this->isAutoincrement($field)
+                && array_key_exists($field, $original)
+                && $original[$field] == $data[$field]
+            ) {
+                unset($data[$field]);
+            }
+        }
+
+        return $data;
     }
 
     /**

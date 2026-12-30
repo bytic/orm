@@ -65,13 +65,23 @@ trait HasUrlRecordManagerTrait
             $params['module'] = config('mvc.defaults.module');
         }
 
-        $routeName = $params['module'] . '.' . $params['controller'] . '.' . $params['action'];
-        if (app()->get('router')->hasRoute($routeName)) {
-            unset($params['module'], $params['controller'], $params['action']);
-        } else {
-            $routeName = $params['module'] . '.default';
+        $router = app()->get('router');
+        $controllerRoute = $params['module'] . '.' . $params['controller'];
+        $names = [$controllerRoute . '.' . $params['action']];
+        if ($params['action'] === null) {
+            // The first name ends with a dot, as in earlier versions
+            $names[] = $controllerRoute . '.index';
+            $names[] = $controllerRoute;
         }
 
-        return app()->get('router')->assembleFull($routeName, $params);
+        foreach ($names as $routeName) {
+            if ($router->hasRoute($routeName)) {
+                unset($params['module'], $params['controller'], $params['action']);
+
+                return $router->assembleFull($routeName, $params);
+            }
+        }
+
+        return $router->assembleFull($params['module'] . '.default', $params);
     }
 }
