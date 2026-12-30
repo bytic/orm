@@ -84,7 +84,7 @@ trait TableStructureRecordsTrait
     public function hasField(string $name)
     {
         $this->checkFieldsIsInitiated();
-        return isset($this->fields[$name]);
+        return is_array($this->fields) && in_array($name, $this->fields, true);
     }
 
     /**

@@ -24,11 +24,11 @@ abstract class Record extends BaseDto implements \Serializable
     use HasHelpersTrait;
     use HasManagerRecordTrait;
 
-    protected $serializable = ['attributes'];
-
     use \ByTIC\DataObjects\Behaviors\Serializable\SerializableTrait;
     use \ByTIC\DataObjects\Behaviors\Timestampable\TimestampableTrait;
     use HasUrlRecordTrait;
+
+    protected $serializable = ['attributes'];
 
     public function __construct(array $data = null)
     {
@@ -95,6 +95,16 @@ abstract class Record extends BaseDto implements \Serializable
     {
         $data = $this->toArray();
         return $data;
+    }
+
+    /**
+     * Forgets the values of the database, so all the values count as changed.
+     *
+     * @internal
+     */
+    public function forgetOriginal(): void
+    {
+        $this->original = [];
     }
 
     /**

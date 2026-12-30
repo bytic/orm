@@ -200,7 +200,8 @@ abstract class RecordManager
         $pk = $this->getPrimaryKey();
         if (is_string($pk) && isset($data[$pk]) && $this->getRegistry()->has($data[$pk])) {
             $return = $this->getRegistry()->get($data[$pk]);
-            $return->writeData($data);
+            // Finding a record again must not undo the changes that are not saved yet
+            $return->writeData(array_diff_key($data, $this->getUnsavedValues($return)));
             $return->writeDBData($data);
 
             return $return;
@@ -209,6 +210,29 @@ abstract class RecordManager
         $record = $this->getNewRecordFromDB($data);
 
         return $record;
+    }
+
+    /**
+     * @param Record $record
+     * @return array the values that were changed after the record was loaded, by field
+     */
+    private function getUnsavedValues($record): array
+    {
+        $dirty = $record->getDirty();
+        if (count($dirty) < 1) {
+            return [];
+        }
+
+        // Casts can write a value in another way than the database, which is not a change
+        $original = $record->getOriginalData();
+        $loaded = $this->getNewRecord($original);
+
+        return array_filter(
+            $dirty,
+            fn ($value, $field) => !array_key_exists($field, $original)
+                || $value != $loaded->getPropertyRaw((string) $field),
+            ARRAY_FILTER_USE_BOTH
+        );
     }
 
     /**
