@@ -3,6 +3,7 @@
 namespace Nip\Records\EventManager;
 
 use Nip\Records\EventManager\Dispatcher\Dispatcher;
+use Nip\Records\EventManager\Dispatcher\SharedDispatcher;
 use Nip\Records\EventManager\ListenerProviders\LifecycleListenerProvider;
 use Nip\Records\AbstractModels\RecordManager;
 use Nip\Utility\Traits\SingletonTrait;
@@ -33,7 +34,10 @@ class EventManager implements \Psr\EventDispatcher\EventDispatcherInterface
      */
     public function dispatch(object $event)
     {
-        return $this->dispatcher->dispatch($event);
+        $event = $this->dispatcher->dispatch($event);
+        SharedDispatcher::dispatch($event);
+
+        return $event;
     }
 
     /**

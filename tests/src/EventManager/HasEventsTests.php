@@ -19,6 +19,7 @@ class HasEventsTests extends AbstractTest
      * @dataProvider data_registerModelEvent
      * @param $event
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('data_registerModelEvent')]
     public function test_registerModelEvent($event)
     {
         $called = 0;
@@ -39,7 +40,7 @@ class HasEventsTests extends AbstractTest
     /**
      * @return array
      */
-    public function data_registerModelEvent()
+    public static function data_registerModelEvent()
     {
         $events = Observe::all();
         $data = [];

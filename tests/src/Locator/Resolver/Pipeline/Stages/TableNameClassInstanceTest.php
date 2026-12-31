@@ -16,6 +16,7 @@ class TableNameClassInstanceTest extends AbstractTest
      * @param $name
      * @param $class
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('generateClassProvider')]
     public function testGetClassFullName($name, $class)
     {
         self::assertEquals($class, TableNameClassInstance::generateClass($name));
@@ -24,7 +25,7 @@ class TableNameClassInstanceTest extends AbstractTest
     /**
      * @return array
      */
-    public function generateClassProvider()
+    public static function generateClassProvider()
     {
         return [
             ['race-entries','Race_Entries'],

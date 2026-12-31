@@ -38,6 +38,7 @@ class CollectionTest extends AbstractTest
      * @param $data
      * @dataProvider getRecordKeyData
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getRecordKeyData')]
     public function testGetRecordKey($expected, $index, $data)
     {
         $collection = new Collection();

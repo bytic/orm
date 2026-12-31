@@ -50,7 +50,7 @@ class RecordsTest extends AbstractTest
     /**
      * @return array
      */
-    public function providerGetController()
+    public static function providerGetController()
     {
         return [
             ["notifications-tables", "Notifications_Tables"],
@@ -64,6 +64,7 @@ class RecordsTest extends AbstractTest
      * @param $controller
      * @param $class
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('providerGetController')]
     public function testGetController($controller, $class)
     {
         /** @var Records $records */
@@ -83,7 +84,7 @@ class RecordsTest extends AbstractTest
     /**
      * @return array
      */
-    public function providerGetPrimaryFK()
+    public static function providerGetPrimaryFK()
     {
         return [
             ["id_user", "Users"],
@@ -99,6 +100,7 @@ class RecordsTest extends AbstractTest
      * @param $primaryFK
      * @param $class
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('providerGetPrimaryFK')]
     public function testGetPrimaryFK($primaryFK, $class)
     {
         /** @var Records $records */

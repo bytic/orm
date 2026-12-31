@@ -23,6 +23,7 @@ class HasModelNameRecordsTraitTest extends AbstractTest
      * @param string $name
      * @dataProvider data_getController_for_namespace
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('data_getController_for_namespace')]
     public function test_getController_for_namespace($manager, $name)
     {
         /** @var Mock|RecordManager $manager */
@@ -30,7 +31,7 @@ class HasModelNameRecordsTraitTest extends AbstractTest
         self::assertSame($name, $manager->getModel());
     }
 
-    public function data_getController_for_namespace(): array
+    public static function data_getController_for_namespace(): array
     {
         return [
             [Books::class, Book::class],

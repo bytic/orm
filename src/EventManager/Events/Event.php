@@ -12,6 +12,15 @@ use Nip\Records\EventManager\EventManager;
  */
 class Event
 {
+    private const CLASSES = [
+        Observe::CREATING => RecordCreating::class,
+        Observe::CREATED => RecordCreated::class,
+        Observe::UPDATING => RecordUpdating::class,
+        Observe::UPDATED => RecordUpdated::class,
+        Observe::DELETING => RecordDeleting::class,
+        Observe::DELETED => RecordDeleted::class,
+    ];
+
     /**
      * @var string
      */
@@ -33,7 +42,7 @@ class Event
      * @param RecordManager $manager
      * @param Record $record
      */
-    public function __construct(string $stage, RecordManager $manager, Record $record = null)
+    public function __construct(string $stage, RecordManager $manager, ?Record $record = null)
     {
         $this->stage = $stage;
         $this->manager = $manager;
@@ -49,7 +58,9 @@ class Event
      */
     public static function create(string $name, RecordManager $manager)
     {
-        return (new self($name, $manager));
+        $class = self::CLASSES[$name] ?? self::class;
+
+        return new $class($name, $manager);
     }
 
     /**

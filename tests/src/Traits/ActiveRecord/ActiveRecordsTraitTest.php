@@ -80,7 +80,14 @@ class ActiveRecordsTraitTest extends AbstractTest
         $books = \Mockery::mock(Books::class)->makePartial()->shouldAllowMockingProtectedMethods();
 //        $books->shouldReceive();
 
-        $this->expectError();
-        $books->findByEvent(new \stdClass());
+        $this->expectException(\ErrorException::class);
+        set_error_handler(function ($level, $message) {
+            throw new \ErrorException($message, 0, $level);
+        });
+        try {
+            $books->findByEvent(new \stdClass());
+        } finally {
+            restore_error_handler();
+        }
     }
 }
