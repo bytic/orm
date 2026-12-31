@@ -47,7 +47,15 @@
     "bytic/event-dispatcher": "^1.0|^2.0",
     "bytic/phpqatools": "^1.0",
     "bytic/router": "^1.0|^2.0",
-    "mockery/mockery": "^1.0"
+    "mockery/mockery": "^1.0",
+    "symfony/form": "^6.4|^7.0|^8.0",
+    "symfony/http-kernel": "^6.4|^7.0|^8.0",
+    "symfony/validator": "^6.4|^7.0|^8.0"
+  },
+  "suggest": {
+    "bytic/event-dispatcher": "Needed for the events of the records",
+    "symfony/http-kernel": "Loads records from the route into controller arguments",
+    "symfony/validator": "Checks unique values with the UniqueRecord constraint"
   },
   "prefer-stable": true,
   "minimum-stability": "dev",

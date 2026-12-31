@@ -29,6 +29,7 @@ class RecordsTest extends AbstractTest
      * @param $class
      * @param $name
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataRelationClasses')]
     public function testGetRelationClass($class, $name)
     {
         self::assertEquals($class, $this->object->getRelationClass($name));
@@ -39,6 +40,7 @@ class RecordsTest extends AbstractTest
      * @param $class
      * @param $name
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataRelationClasses')]
     public function testNewRelation($class, $name)
     {
         self::assertInstanceOf($class, $this->object->newRelation($name));
@@ -47,7 +49,7 @@ class RecordsTest extends AbstractTest
     /**
      * @return array
      */
-    public function dataRelationClasses()
+    public static function dataRelationClasses()
     {
         return [
             [BelongsTo::class, 'BelongsTo'],

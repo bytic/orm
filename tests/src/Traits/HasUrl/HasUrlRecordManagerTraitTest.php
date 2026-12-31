@@ -17,6 +17,7 @@ class HasUrlRecordManagerTraitTest extends AbstractTest
     /**
      * @dataProvider dataRoutes
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataRoutes')]
     public function testRouteName(array $routes, string $action, string $expected)
     {
         $router = new class ($routes) {
@@ -42,7 +43,7 @@ class HasUrlRecordManagerTraitTest extends AbstractTest
         self::assertSame($expected, $books->compileURL($action, ['page' => 2], 'admin'));
     }
 
-    public function dataRoutes(): array
+    public static function dataRoutes(): array
     {
         return [
             'dot at the end, as before' => [['admin.books.', 'admin.books'], 'index', 'admin.books.?page=2'],

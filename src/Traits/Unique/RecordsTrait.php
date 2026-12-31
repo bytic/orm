@@ -3,6 +3,7 @@
 namespace Nip\Records\Traits\Unique;
 
 use Nip\Records\AbstractModels\Record;
+use Nip\Records\Query\StringLiteral;
 
 /**
  * Class RecordsTrait
@@ -83,7 +84,7 @@ trait RecordsTrait
     {
         $conditions = [];
         foreach ($fields as $field) {
-            $conditions[] = "`$field` = '{$item->{$field}}'";
+            $conditions[] = "`$field` = " . StringLiteral::create($this->getDB(), $item->{$field});
         }
         return implode(' AND ', $conditions);
     }

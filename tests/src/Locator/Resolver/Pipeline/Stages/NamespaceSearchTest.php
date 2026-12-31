@@ -16,6 +16,7 @@ class NamespaceSearchTest extends AbstractTest
      * @param string $alias
      * @param array $variations
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('generateClassProvider')]
     public function testBuildNamespaceClasses($alias, $variations)
     {
         $stage = new NamespaceSearch();
@@ -25,7 +26,7 @@ class NamespaceSearchTest extends AbstractTest
     /**
      * @return array
      */
-    public function generateClassProvider()
+    public static function generateClassProvider()
     {
         return [
             [

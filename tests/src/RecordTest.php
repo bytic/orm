@@ -17,7 +17,7 @@ class RecordTest extends AbstractTest
     /**
      * @return array
      */
-    public function providerGetManagerName()
+    public static function providerGetManagerName()
     {
         return [
             ["Notifications_Table", "Notifications_Tables"],
@@ -30,6 +30,7 @@ class RecordTest extends AbstractTest
      * @param string $recordName
      * @param string $managerName
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('providerGetManagerName')]
     public function testGetManagerName($recordName, $managerName)
     {
         $record = new Record();
